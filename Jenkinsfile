@@ -13,13 +13,13 @@ pipeline {
             steps {
                 dir('live/prod/repo-vending') {
                     withCredentials([string(credentialsId: 'github-vending-token', variable: 'GITHUB_TOKEN')]) {
-                        sh '''
-                            set -euo pipefail
-                            terraform fmt -check -recursive
-                            terraform init -input=false
-                            terraform validate
-                            terraform plan -input=false -out=tfplan
-                        '''
+                        sh '''#!/bin/bash
+set -euo pipefail
+terraform fmt -check -recursive
+terraform init -input=false
+terraform validate
+terraform plan -input=false -out=tfplan
+'''
                     }
                     stash name: 'tfplan-repo-vending', includes: 'tfplan'
                 }
@@ -46,11 +46,11 @@ pipeline {
                 dir('live/prod/repo-vending') {
                     unstash 'tfplan-repo-vending'
                     withCredentials([string(credentialsId: 'github-vending-token', variable: 'GITHUB_TOKEN')]) {
-                        sh '''
-                            set -euo pipefail
-                            terraform init -input=false
-                            terraform apply -input=false tfplan
-                        '''
+                        sh '''#!/bin/bash
+set -euo pipefail
+terraform init -input=false
+terraform apply -input=false tfplan
+'''
                     }
                 }
             }
