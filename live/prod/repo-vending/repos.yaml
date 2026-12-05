@@ -1,0 +1,5 @@
+repos:
+  demo-vended-infra:
+    description: "Vended via platform-repo-vending"
+    visibility: "public"
+    template_repo: "template-terraform-aws"
