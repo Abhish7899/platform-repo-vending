@@ -18,3 +18,8 @@ repos:
     description: "Vended via platform-repo-vending"
     visibility: "public"
     template_repo: "template-microservice-app"
+
+  Ansible-Repo:
+    description: "Vended via platform-repo-vending"
+    visibility: "public"
+    template_repo: "template-ansible-aws"
