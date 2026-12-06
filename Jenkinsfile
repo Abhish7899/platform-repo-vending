@@ -63,6 +63,11 @@ git checkout -f origin/main
 '''
                     }
                 }
+                sh '''#!/bin/bash
+set -euo pipefail
+git rev-parse HEAD > .target-sha
+'''
+                stash name: 'target-sha', includes: '.target-sha'
                 dir('live/prod/repo-vending') {
                     withCredentials([string(credentialsId: 'github-vending-token', variable: 'GITHUB_TOKEN')]) {
                         sh '''#!/bin/bash
@@ -95,6 +100,12 @@ terraform plan -input=false -out=tfplan
             }
             agent any
             steps {
+                unstash 'target-sha'
+                sh '''#!/bin/bash
+set -euo pipefail
+git fetch origin main
+git checkout -f "$(cat .target-sha)"
+'''
                 dir('live/prod/repo-vending') {
                     unstash 'tfplan-repo-vending'
                     withCredentials([string(credentialsId: 'github-vending-token', variable: 'GITHUB_TOKEN')]) {
