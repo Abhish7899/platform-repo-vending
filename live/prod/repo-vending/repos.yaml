@@ -23,3 +23,8 @@ repos:
     description: "Vended via platform-repo-vending"
     visibility: "public"
     template_repo: "template-ansible-aws"
+
+  test-sync-repo:
+    description: "Vended via platform-repo-vending"
+    visibility: "public"
+    template_repo: "template-ansible-aws"
