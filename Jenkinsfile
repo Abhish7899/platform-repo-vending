@@ -5,7 +5,7 @@ pipeline {
         string(name: 'REPO_NAME', defaultValue: '', description: 'New repository name (leave blank to only sync existing repos.yaml)')
         string(name: 'DESCRIPTION', defaultValue: 'Vended via platform-repo-vending', description: 'Repository description')
         choice(name: 'VISIBILITY', choices: ['public', 'private'], description: 'Repository visibility')
-        choice(name: 'TEMPLATE_REPO', choices: ['template-terraform-aws'], description: 'Template repository')
+        choice(name: 'TEMPLATE_REPO', choices: ['template-terraform-aws', 'template-microservice-app', 'template-ansible-aws'], description: 'Template repository')
     }
 
     options {
