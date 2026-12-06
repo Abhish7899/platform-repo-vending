@@ -112,7 +112,7 @@ git checkout -f "$(cat .target-sha)"
                         sh '''#!/bin/bash
 set -euo pipefail
 terraform init -input=false
-terraform apply -input=false tfplan
+terraform apply -input=false -parallelism=1 tfplan
 '''
                     }
                 }

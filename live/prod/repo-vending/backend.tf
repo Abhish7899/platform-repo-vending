@@ -16,5 +16,6 @@ terraform {
 }
 
 provider "github" {
-  owner = "Abhish7899"
+  owner          = "Abhish7899"
+  write_delay_ms = 5000
 }
