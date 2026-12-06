@@ -8,3 +8,8 @@ repos:
     description: "Vended via platform-repo-vending"
     visibility: "public"
     template_repo: "template-terraform-aws"
+
+  new:
+    description: "Vended via platform-repo-vending"
+    visibility: "public"
+    template_repo: "template-terraform-aws"
