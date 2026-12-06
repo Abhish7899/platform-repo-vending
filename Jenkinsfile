@@ -1,6 +1,13 @@
 pipeline {
     agent none
 
+    parameters {
+        string(name: 'REPO_NAME', defaultValue: '', description: 'New repository name (leave blank to only sync existing repos.yaml)')
+        string(name: 'DESCRIPTION', defaultValue: 'Vended via platform-repo-vending', description: 'Repository description')
+        choice(name: 'VISIBILITY', choices: ['public', 'private'], description: 'Repository visibility')
+        choice(name: 'TEMPLATE_REPO', choices: ['template-terraform-aws'], description: 'Template repository')
+    }
+
     options {
         disableConcurrentBuilds()
         timestamps()
@@ -8,6 +15,42 @@ pipeline {
     }
 
     stages {
+        stage('Update Catalog') {
+            when {
+                branch 'main'
+                expression { return params.REPO_NAME?.trim() }
+            }
+            agent any
+            steps {
+                withCredentials([string(credentialsId: 'github-vending-token', variable: 'GITHUB_TOKEN')]) {
+                    sh '''#!/bin/bash
+set -euo pipefail
+
+CATALOG="live/prod/repo-vending/repos.yaml"
+
+if grep -qE "^  ${REPO_NAME}:" "$CATALOG"; then
+  echo "ERROR: Repository '${REPO_NAME}' already exists in $CATALOG"
+  exit 1
+fi
+
+cat <<EOF >> "$CATALOG"
+
+  ${REPO_NAME}:
+    description: "${DESCRIPTION}"
+    visibility: "${VISIBILITY}"
+    template_repo: "${TEMPLATE_REPO}"
+EOF
+
+git config user.name "jenkins-platform-bot"
+git config user.email "jenkins-bot@users.noreply.github.com"
+git add "$CATALOG"
+git commit -m "feat(catalog): add ${REPO_NAME} via Jenkins"
+git push "https://x-access-token:${GITHUB_TOKEN}@github.com/Abhish7899/platform-repo-vending.git" HEAD:main
+'''
+                }
+            }
+        }
+
         stage('Init, Validate & Plan') {
             agent any
             steps {
