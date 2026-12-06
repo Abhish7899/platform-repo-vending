@@ -54,6 +54,15 @@ git push "https://x-access-token:${GITHUB_TOKEN}@github.com/Abhish7899/platform-
         stage('Init, Validate & Plan') {
             agent any
             steps {
+                script {
+                    if (env.BRANCH_NAME == 'main') {
+                        sh '''#!/bin/bash
+set -euo pipefail
+git fetch origin main
+git checkout -f origin/main
+'''
+                    }
+                }
                 dir('live/prod/repo-vending') {
                     withCredentials([string(credentialsId: 'github-vending-token', variable: 'GITHUB_TOKEN')]) {
                         sh '''#!/bin/bash
