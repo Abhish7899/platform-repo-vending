@@ -13,3 +13,8 @@ repos:
     description: "Vended via platform-repo-vending"
     visibility: "public"
     template_repo: "template-terraform-aws"
+
+  new-microservice:
+    description: "Vended via platform-repo-vending"
+    visibility: "public"
+    template_repo: "template-microservice-app"
